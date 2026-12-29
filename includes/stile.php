@@ -25,7 +25,7 @@ function cr_stile_gruppi() {
         'carosello'  => ['Carosello',           'La striscia di immagini (le immagini si scelgono nel pannello Cataloghi).'],
         'riquadri'   => ['Riquadri e campi',    'I riquadri bianchi delle due ricerche, i campi di ricerca e i filtri.'],
         'risultati'  => ['Risultati',           'Le righe dei risultati di ricerca.'],
-        'fascia'     => ['Fascia cataloghi',    'La fascia a tutta larghezza con i pulsanti dei cataloghi.'],
+        'fascia'     => ['Fascia cataloghi',    'La fascia a tutta larghezza con le card dei cataloghi.'],
         'viewer'     => ['Visualizzatore PDF',  'La finestra che mostra i cataloghi alla pagina giusta (usa anche i colori principale e di accento).'],
         'testi'      => ['Testi e sezioni',     'Titoli, etichette e suggerimenti mostrati ai visitatori, e quali sezioni mostrare.'],
     ];
@@ -126,17 +126,16 @@ function cr_stile_schema() {
         'fascia_altezza'     => $px('Altezza minima', 395, 0, 1200, ['r' => ['', 0]]),
         'fascia_pad'         => $px('Spazio interno sopra', 64, 0, 300, ['r' => ['', 44]]),
         'fascia_margine'     => $px('Spazio sopra la fascia', 72, 0, 300, ['r' => ['', 48]]),
-        'fascia_colonne'     => ['tipo' => 'numero', 'default' => 4, 'min' => 1, 'max' => 8, 'passo' => 1, 'unita' => 'colonne', 'etichetta' => 'Colonne di pulsanti', 'r' => [3, 2],
-                                 'aiuto' => 'Con il valore mobile 2, sui telefoni più stretti di 420 px i pulsanti vanno comunque su una colonna.'],
-        'fascia_spazio_col'  => $px('Spazio tra le colonne', 40, 0, 200, ['r' => [24, 10]]),
-        'fascia_spazio_righe'=> $px('Spazio tra le righe', 14, 0, 100, ['r' => [12, 10]]),
-        'cat_sfondo'         => $col('Pulsanti: sfondo', '#FFFFFF'),
-        'cat_testo'          => $col('Pulsanti: testo', 'var(--cr-colore-testo)'),
-        'cat_sfondo_hover'   => $col('Pulsanti: sfondo al passaggio del mouse', 'var(--cr-colore-accento)'),
-        'cat_testo_hover'    => $col('Pulsanti: testo al passaggio del mouse', 'var(--cr-colore-principale)'),
-        'cat_raggio'         => $px('Pulsanti: arrotondamento', 6, 0, 40),
-        'cat_dim'            => $px('Pulsanti: dimensione del testo', 13, 9, 30, ['r' => ['', '']]),
-        'cat_altezza'        => $px('Pulsanti: altezza minima', 38, 20, 120),
+        'cat_larghezza'      => $px('Card: larghezza minima', 170, 100, 400, ['r' => [160, 140],
+                                 'aiuto' => 'Le card sono tutte uguali: in ogni riga ne entrano quante ci stanno con questa larghezza, poi si allargano un poco per riempire la riga.']),
+        'cat_card_altezza'   => $px('Card: altezza', 170, 120, 400, ['r' => ['', ''], 'aiuto' => 'Sotto i 170 px i titoli lunghi (3 righe) con la revisione possono non starci: vengono accorciati con "…".']),
+        'cat_spazio'         => $px('Spazio tra le card', 18, 0, 80, ['r' => [16, 12]]),
+        'cat_sfondo'         => $col('Card: sfondo', '#FFFFFF'),
+        'cat_testo'          => $col('Card: testo', 'var(--cr-colore-testo)'),
+        'cat_sfondo_hover'   => $col('Card: colore dell\'icona', 'var(--cr-colore-accento)', ['aiuto' => 'Il cerchio dietro l\'icona PDF (in una tinta chiara di questo colore); al passaggio del mouse l\'icona prende questo colore su un cerchio del colore principale.']),
+        'cat_testo_hover'    => $col('Card: testo al passaggio del mouse', 'var(--cr-colore-principale)'),
+        'cat_raggio'         => $px('Card: arrotondamento', 6, 0, 40),
+        'cat_dim'            => $px('Card: dimensione del testo', 13, 9, 30, ['r' => ['', '']]),
 
         // --- Visualizzatore PDF -------------------------------------------------
         'vis_barra'          => $col('Sfondo della barra', '#FFFFFF'),
@@ -167,7 +166,7 @@ function cr_stile_schema() {
         'carosello' => ['car_altezza', 'car_spazio', 'car_margine', 'car_dissolvenza'],
         'riquadri'  => ['riq_sfondo', 'riq_raggio', 'riq_ombra', 'riq_bordo', 'riq_bordo_colore', 'riq_pad_orizz', 'riq_pad_vert', 'riq_spazio', 'campo_altezza', 'campo_raggio', 'campo_larghezza', 'campo_dim', 'campo_sfondo', 'campo_bordo', 'aiuto_dim', 'chip_raggio', 'chip_dim'],
         'risultati' => ['ris_dim', 'ris_codice_dim', 'ris_dettagli_dim', 'ris_hover', 'ris_evidenzia', 'badge_sfondo', 'badge_testo', 'btn_raggio'],
-        'fascia'    => ['mostra_fascia', 'fascia_sfondo', 'fascia_titolo', 'fascia_altezza', 'fascia_pad', 'fascia_margine', 'fascia_colonne', 'fascia_spazio_col', 'fascia_spazio_righe', 'cat_sfondo', 'cat_testo', 'cat_sfondo_hover', 'cat_testo_hover', 'cat_raggio', 'cat_dim', 'cat_altezza'],
+        'fascia'    => ['mostra_fascia', 'fascia_sfondo', 'fascia_titolo', 'fascia_altezza', 'fascia_pad', 'fascia_margine', 'cat_larghezza', 'cat_card_altezza', 'cat_spazio', 'cat_sfondo', 'cat_testo', 'cat_sfondo_hover', 'cat_testo_hover', 'cat_raggio', 'cat_dim'],
         'viewer'    => ['vis_barra', 'vis_sfondo'],
         'testi'     => ['mostra_componenti', 'mostra_motori', 'testo_nav_comp', 'testo_nav_mot', 'testo_nav_cat', 'titolo_comp', 'segnaposto_codice', 'aiuto_codice', 'titolo_motori', 'testo_filtri', 'segnaposto_motore', 'aiuto_motore', 'titolo_cataloghi', 'testo_nessun_cat'],
     ];
@@ -353,9 +352,6 @@ function cr_stile_css($stile = null) {
     $css  = "/* Cataloghi Ricerca — stile personalizzato */\n$sel {\n    " . implode("\n    ", $base) . "\n}\n";
     if ($tablet) $css .= "@media (max-width: " . CR_STILE_DISPOSITIVI['t'] . "px) {\n    $sel { " . implode(' ', $tablet) . " }\n}\n";
     if ($mobile) $css .= "@media (max-width: " . CR_STILE_DISPOSITIVI['m'] . "px) {\n    $sel { " . implode(' ', $mobile) . " }\n}\n";
-    // Comportamento originale: sui telefoni molto stretti i cataloghi vanno su una colonna
-    // (solo se il valore mobile delle colonne è rimasto quello predefinito)
-    if ((string) ($stile['fascia_colonne_m'] ?? '') === '2') $css .= "@media (max-width: 420px) {\n    #cr-app { --cr-fascia-colonne: 1; }\n}\n";
     return $css;
 }
 

@@ -734,48 +734,101 @@
     25% { color: var(--cr-verde-chiaro); }
 }
 
+/* Card dei cataloghi: tutte della stessa misura, l'effetto al passaggio del mouse
+   (o con la tastiera) vale per l'intera card, mai per il solo testo. */
 #cr-app .cr-cataloghi-grid {
     display: grid;
-    grid-template-columns: repeat(var(--cr-fascia-colonne, 4), minmax(0, 1fr));
-    gap: var(--cr-fascia-spazio-righe, 14px) var(--cr-fascia-spazio-col, 40px);
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--cr-cat-larghezza, 170px), 100%), 1fr));
+    gap: var(--cr-cat-spazio, 18px);
+}
+
+#cr-app .cr-catalogo-btn,
+#cr-app .cr-catalogo-btn:hover,
+#cr-app .cr-catalogo-btn:focus,
+#cr-app .cr-catalogo-btn:visited {
+    text-decoration: none !important; /* il tema non deve sottolineare il testo della card */
 }
 
 #cr-app .cr-catalogo-btn {
+    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: var(--cr-cat-altezza, 38px);
-    padding: 8px 14px;
+    gap: 9px;
+    min-width: 0;
+    height: var(--cr-cat-card-altezza, 170px);
+    padding: 16px 14px;
     border-radius: var(--cr-cat-raggio, 6px);
     background: var(--cr-cat-sfondo, #fff);
     color: var(--cr-cat-testo, var(--cr-testo));
     font-size: var(--cr-cat-dim, 13px);
     line-height: 1.3;
     text-align: center;
-    text-decoration: none;
-    transition: background .2s, color .2s, transform .15s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+    transition: transform .22s ease, box-shadow .22s ease, color .22s ease;
+    will-change: transform;
 }
 
-#cr-app .cr-catalogo-btn .cr-icona {
-    width: 0;
-    height: 15px;
-    opacity: 0;
-    transition: width .2s, opacity .2s;
+#cr-app .cr-catalogo-btn * { text-decoration: none !important; }
+
+#cr-app .cr-catalogo-ic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cr-cat-sfondo-hover, var(--cr-verde-chiaro)) 32%, var(--cr-cat-sfondo, #fff));
+    color: var(--cr-verde);
+    transition: background .22s ease, color .22s ease;
 }
 
-#cr-app .cr-catalogo-btn:hover {
-    background: var(--cr-cat-sfondo-hover, var(--cr-verde-chiaro));
+#cr-app .cr-catalogo-ic .cr-icona {
+    width: 21px;
+    height: 21px;
+}
+
+#cr-app .cr-catalogo-nome {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    flex: 0 1 auto;
+    min-height: 1.3em;
+    font-weight: 500;
+}
+
+#cr-app .cr-catalogo-rel {
+    flex: none;
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--cr-verde) 6%, var(--cr-cat-sfondo, #fff));
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    opacity: .85;
+}
+
+#cr-app .cr-catalogo-btn:hover,
+#cr-app .cr-catalogo-btn:focus-visible {
     color: var(--cr-cat-testo-hover, var(--cr-verde));
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .32);
 }
 
-#cr-app .cr-catalogo-btn:hover .cr-icona {
-    width: 15px;
-    opacity: 1;
+#cr-app .cr-catalogo-btn:hover .cr-catalogo-ic,
+#cr-app .cr-catalogo-btn:focus-visible .cr-catalogo-ic {
+    background: var(--cr-verde);
+    color: var(--cr-cat-sfondo-hover, var(--cr-verde-chiaro));
 }
 
-#cr-app .cr-band .cr-catalogo-btn:focus-visible { outline-color: var(--cr-verde-chiaro); }
+#cr-app .cr-catalogo-btn:active { transform: translateY(-1px); }
+
+#cr-app .cr-band .cr-catalogo-btn:focus-visible { outline-color: var(--cr-cat-sfondo-hover, var(--cr-verde-chiaro)); }
 
 #cr-app .cr-band-vuoto {
     color: var(--cr-fascia-titolo, #fff);

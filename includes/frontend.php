@@ -18,6 +18,21 @@ function cr_icona($nome) {
     return '<svg class="cr-icona cr-icona-' . esc_attr($nome) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ($icone[$nome] ?? '') . '</svg>';
 }
 
+/** Titolo leggibile: i trattini bassi dei nomi dei file diventano spazi. */
+function cr_label_leggibile($label) {
+    return trim(preg_replace('/\s+/u', ' ', str_replace('_', ' ', (string) $label)));
+}
+
+/**
+ * Titolo della card diviso in nome e revisione: "Catalogo 1 LOMBARDINI rel 1501"
+ * → ["Catalogo 1 LOMBARDINI", "Rel. 1501"]. Senza revisione finale: [titolo, ''].
+ */
+function cr_titolo_card($label) {
+    $t = cr_label_leggibile($label);
+    if (preg_match('/^(.+?)\s+rel\.?\s*(\d+[a-z]?)$/iu', $t, $m)) return [$m[1], 'Rel. ' . $m[2]];
+    return [$t, ''];
+}
+
 function cr_shortcode() {
     $dir = plugin_dir_path(CR_FILE) . 'assets/';
     $url = plugin_dir_url(CR_FILE) . 'assets/';
@@ -141,10 +156,12 @@ function cr_shortcode() {
                 <?php else: ?>
                     <div class="cr-cataloghi-grid">
                         <?php foreach ($cataloghi as $cat): ?>
-                            <a class="cr-catalogo-btn" href="<?= esc_url($cat['url']) ?>" target="_blank" rel="noopener"
-                               data-cr-pdf="<?= esc_url($cat['url']) ?>" data-cr-pagina="1" data-cr-titolo="<?= esc_attr($cat['label']) ?>">
-                                <?= cr_icona('pdf') ?>
-                                <span><?= esc_html($cat['label']) ?></span>
+                            <?php [$nome_cat, $rel_cat] = cr_titolo_card($cat['label']); $intero = cr_label_leggibile($cat['label']); ?>
+                            <a class="cr-catalogo-btn" href="<?= esc_url($cat['url']) ?>" target="_blank" rel="noopener" title="<?= esc_attr($intero) ?>"
+                               data-cr-pdf="<?= esc_url($cat['url']) ?>" data-cr-pagina="1" data-cr-titolo="<?= esc_attr($intero) ?>">
+                                <span class="cr-catalogo-ic"><?= cr_icona('pdf') ?></span>
+                                <span class="cr-catalogo-nome"><?= esc_html($nome_cat) ?></span>
+                                <?php if ($rel_cat !== ''): ?><span class="cr-catalogo-rel"><?= esc_html($rel_cat) ?></span><?php endif; ?>
                             </a>
                         <?php endforeach; ?>
                     </div>
