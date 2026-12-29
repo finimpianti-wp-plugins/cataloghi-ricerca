@@ -802,17 +802,6 @@
     font-weight: 500;
 }
 
-#cr-app .cr-catalogo-rel {
-    flex: none;
-    padding: 2px 9px;
-    border-radius: 20px;
-    background: color-mix(in srgb, var(--cr-verde) 6%, var(--cr-cat-sfondo, #fff));
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .04em;
-    opacity: .85;
-}
-
 #cr-app .cr-catalogo-btn:hover,
 #cr-app .cr-catalogo-btn:focus-visible {
     color: var(--cr-cat-testo-hover, var(--cr-verde));
@@ -908,6 +897,9 @@
    VISUALIZZATORE PDF
    Fuori da #cr-app: viene aggiunto in fondo al <body>
    ============================================================ */
+
+/* Pagina del visualizzatore (scheda a sé): niente pulsante "chiudi" */
+#cr-viewer.crv-intera .crv-chiudi { display: none; }
 
 html.crv-aperto,
 html.crv-aperto body { overflow: hidden; }

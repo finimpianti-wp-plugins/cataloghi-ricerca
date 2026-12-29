@@ -138,7 +138,7 @@
         // Tasti ascoltati su tutto il documento: funzionano ovunque sia il focus
         document.addEventListener('keydown', e => {
             if (!st || el.root.hidden) return;
-            if (e.key === 'Escape') { e.preventDefault(); chiudi(); return; }
+            if (e.key === 'Escape') { if (!st.intera) { e.preventDefault(); chiudi(); } return; }
             if (e.target === el.input) return;
             if (e.key === 'ArrowRight' || (e.key === 'PageDown' && e.ctrlKey)) { e.preventDefault(); vaiA(st.corrente + 1); }
             if (e.key === 'ArrowLeft'  || (e.key === 'PageUp' && e.ctrlKey))   { e.preventDefault(); vaiA(st.corrente - 1); }
@@ -190,7 +190,9 @@
             doc: null, task: null, scala: 1, modo: 'auto',
             pagine: [], renderizzate: new Map(), osservatore: null,
             focusPrima: document.activeElement, storia: false, chiuso: false,
+            intera: !!opz.intera,   // pagina del visualizzatore in una scheda a sé: niente "chiudi"
         };
+        el.root.classList.toggle('crv-intera', st.intera);
 
         el.titolo.textContent = opz.titolo || '';
         el.titolo.title       = opz.titolo || '';
@@ -202,10 +204,11 @@
 
         el.root.hidden = false;
         document.documentElement.classList.add('crv-aperto');
-        el.root.querySelector('.crv-chiudi').focus();
-
-        // Il tasto "indietro" del telefono chiude il visualizzatore invece di lasciare la pagina
-        try { history.pushState({ crViewer: true }, ''); st.storia = true; } catch (e) { /* ignorato */ }
+        if (!st.intera) {
+            el.root.querySelector('.crv-chiudi').focus();
+            // Il tasto "indietro" del telefono chiude il visualizzatore invece di lasciare la pagina
+            try { history.pushState({ crViewer: true }, ''); st.storia = true; } catch (e) { /* ignorato */ }
+        }
 
         const corrente = st;
         const base     = stessaOrigine(CR.pdfjs);

@@ -1,5 +1,11 @@
 # Novità
 
+## 3.7
+
+- Ogni catalogo si apre in una scheda nuova, sia dalla fascia dei cataloghi sia dai risultati della ricerca. La scheda mostra il visualizzatore del plugin a tutta pagina, alla pagina indicata dall'indice (dalla fascia: dalla prima). Funziona anche sui telefoni, dove il PDF aperto direttamente verrebbe scaricato o partirebbe dalla prima pagina. La pagina da cui si è partiti resta com'era. Il pulsante in alto a destra apre il PDF nel visualizzatore del browser.
+- La scheda del visualizzatore segue la lingua della pagina di partenza e ha come titolo il nome del catalogo; non viene indicizzata dai motori di ricerca.
+- Nelle card la revisione ("rel 1501") resta nel titolo come il resto del testo.
+
 ## 3.6
 
 - Fascia "Consulta i cataloghi interi" a card: tutte della stessa misura qualunque sia il titolo, con l'icona PDF in un cerchio e il titolo centrato (al massimo 3 righe, il titolo intero appare tenendo il mouse sopra). La revisione finale ("rel 1501") va in un'etichetta piccola "Rel. 1501"; i trattini bassi dei nomi dei file diventano spazi.

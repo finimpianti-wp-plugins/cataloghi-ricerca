@@ -57,7 +57,7 @@ function cr_rest_get_cataloghi() {
     $esclusi = cr_pdf_esclusi();
     foreach (cr_get_cataloghi_da_disco() as $c) {
         if (in_array($c['file'], $esclusi, true)) continue;
-        $out[] = ['file' => $c['file'], 'label' => $c['label'], 'url' => $c['url']];
+        $out[] = ['file' => $c['file'], 'label' => $c['label'], 'url' => $c['url'], 'url_visualizzatore' => cr_url_visualizzatore($c['file'], 1)];
     }
     return rest_ensure_response($out);
 }
@@ -78,7 +78,8 @@ function cr_arricchisci_risultati($rows) {
         $r['pdf_disponibile'] = $file !== null;
         $r['pdf_url']         = $file ? cr_url_pdf($file) : '';
         $r['url_pdf']         = $file ? cr_url_pdf($file) . '#page=' . max(1, $r['pagina_pdf']) : '';
-        $r['catalogo_label']  = $file ? cr_label_pdf($file, $labels) : '';
+        $r['catalogo_label']  = $file ? cr_label_leggibile(cr_label_pdf($file, $labels)) : '';
+        $r['url_visualizzatore'] = $file ? cr_url_visualizzatore($file, max(1, $r['pagina_pdf'])) : '';
     }
     unset($r);
     return $rows;

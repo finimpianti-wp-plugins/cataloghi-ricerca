@@ -187,17 +187,15 @@ function crColonnaPdf(r) {
         <span class="cr-ris-freccia" aria-hidden="true">→</span>`;
 }
 
-// Riga di risultato: link che apre il catalogo nel visualizzatore alla pagina giusta
-// (href con #page=N resta valido per "apri in nuova scheda" e senza JavaScript).
-// Se il PDF non è disponibile la riga non è cliccabile.
+// Riga di risultato: link che apre il catalogo in una scheda nuova, nel
+// visualizzatore del plugin alla pagina giusta. Se il PDF non è disponibile la
+// riga non è cliccabile.
 function crRigaRisultato(r, contenuto) {
     if (!r.pdf_disponibile) {
         return `<div class="cr-risultato cr-non-disponibile">${contenuto}</div>`;
     }
     return `
-        <a class="cr-risultato" href="${crEsc(r.url_pdf)}" target="_blank" rel="noopener"
-           data-cr-pdf="${crEsc(r.pdf_url)}" data-cr-pagina="${crEsc(Math.max(1, r.pagina_pdf || 1))}"
-           data-cr-titolo="${crEsc(crNomeCatalogo(r))}">${contenuto}</a>`;
+        <a class="cr-risultato" href="${crEsc(r.url_visualizzatore || r.url_pdf)}" target="_blank" rel="noopener">${contenuto}</a>`;
 }
 
 // Errore: in caricamento iniziale sostituisce i risultati; su "Carica altri"
